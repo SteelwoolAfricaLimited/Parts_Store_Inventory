@@ -54,6 +54,8 @@ document.querySelectorAll('nav button').forEach(btn => {
     btn.classList.add('active');
     document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
 
+    if (btn.dataset.tab === 'maintenance') openMaintenance();
+
     if (btn.dataset.tab === 'purchase' && !PURCHASE_HISTORY) {
       loadPurchaseHistory();
     }
@@ -72,6 +74,24 @@ document.querySelectorAll('nav button').forEach(btn => {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 });
+
+// ================= MAINTENANCE =================
+function canUseMaintenance() {
+  return !!(CURRENT_USER && (CURRENT_USER.role === 'approver' || CURRENT_USER.role === 'superuser'));
+}
+
+// Loads the Maintenance module the first time its tab is opened.
+function openMaintenance() {
+  if (!canUseMaintenance()) return;
+  const frame = document.getElementById('maintFrame');
+  if (!frame.getAttribute('src')) frame.src = 'maintenance.html';
+}
+
+// Used by maintenance.js. The server re-checks the approver's name and code.
+function callMaintenance(fnName, args) {
+  if (!canUseMaintenance()) return Promise.reject(new Error('Maintenance is for Stage 1 and Stage 2 approvers only.'));
+  return callApi('maintenanceApi', CURRENT_USER.name, CURRENT_USER.code, fnName, args);
+}
 
 // ---- Identity gate ----
 function loadAccessLists() {
@@ -120,7 +140,7 @@ function confirmIdentity() {
     if (!code) { gateMsg.textContent = 'Enter your code.'; gateMsg.style.display = 'block'; return; }
     callApi('verifyApprovalIdentity', name, code).then(res => {
       if (!res.valid) { gateMsg.textContent = 'Incorrect code for ' + name + '.'; gateMsg.style.display = 'block'; return; }
-      CURRENT_USER = { name: name, role: role };
+      CURRENT_USER = { name: name, role: role, code: code };
       document.getElementById('identityGate').style.display = 'none';
       applyAccessControl();
     }).catch(err => {
@@ -153,6 +173,10 @@ function applyAccessControl() {
     document.querySelector('nav button[data-tab="requisitions"]').classList.add('active');
     document.getElementById('tab-requisitions').classList.add('active');
   }
+
+  // Maintenance: Stage 1 and Stage 2 approvers only.
+  const maintBtn = document.querySelector('nav button[data-tab="maintenance"]');
+  if (maintBtn) maintBtn.style.display = isApprover ? '' : 'none';
 
   const rbSel = document.getElementById('rq_requestedBy');
   if (rbSel) {

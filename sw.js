@@ -1,9 +1,9 @@
 // Caches the app shell (HTML/CSS/JS/icons) so the dashboard opens instantly
 // and works offline. It never caches or intercepts calls to the Apps
 // Script API (different origin) — those always need a live connection to
-// read/write your Google Sheet, and are left to fail naturally when offline.
+// read/write your Google Sheets, and are left to fail naturally when offline.
 
-const CACHE_NAME = 'parts-inventory-shell-v2';
+const CACHE_NAME = 'parts-inventory-shell-v3';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -11,6 +11,9 @@ const SHELL_FILES = [
   './app.js',
   './config.js',
   './manifest.json',
+  './maintenance.html',
+  './maintenance.css',
+  './maintenance.js',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];

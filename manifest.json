@@ -1,7 +1,7 @@
 {
   "name": "Parts Store Inventory Tracker",
   "short_name": "Parts Inventory",
-  "description": "Steelwool (Africa) Ltd. parts store inventory, reorder alerts, and requisitions",
+  "description": "Steelwool (Africa) Ltd. parts store inventory, reorder alerts, requisitions and maintenance",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

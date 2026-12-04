@@ -101,3 +101,9 @@ tr.clickable{cursor:pointer;}
 }
 .table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .table-scroll table{min-width:640px;}
+
+/* ---------- MAINTENANCE TAB ---------- */
+#maintFrame{display:block;width:100%;height:calc(100vh - 175px);min-height:560px;border:1px solid var(--border);border-radius:10px;background:#f4f6f9;}
+@media (max-width: 720px){
+  #maintFrame{height:calc(100vh - 140px);min-height:480px;}
+}
